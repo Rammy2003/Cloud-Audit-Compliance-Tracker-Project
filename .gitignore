@@ -1,0 +1,14 @@
+# Ignore Python cache & virtual environment
+__pycache__/
+*.pyc
+venv/
+semantic_search/venv/
+.env
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore IDE configs
+.vscode/
+.idea/
