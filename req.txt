@@ -1,6 +1,27 @@
-fastapi
-uvicorn
-azure-identity
-azure-mgmt-resourcegraph
-pydantic
-azure-keyvault-secrets
+# ---- Web Framework ----
+fastapi==0.110.1
+uvicorn==0.27.1
+gunicorn==21.2.0
+
+# ---- Azure SDKs ----
+azure-identity==1.16.1
+azure-keyvault-secrets==4.7.0
+azure-mgmt-resourcegraph==8.0.0
+azure-cosmos==4.5.0
+azure-storage-blob==12.19.1
+azure-servicebus==7.12.2
+azure-search-documents==11.6.0
+
+# ---- Logging & Monitoring ----
+opencensus==0.11.3
+opencensus-ext-azure==1.1.7
+
+# ---- AI & Semantic Search ----
+openai==1.30.0
+requests==2.31.0
+
+# ---- Utilities ----
+python-dotenv==1.0.1
+aiohttp==3.9.3
+pydantic==2.6.4
+numpy==1.26.4
