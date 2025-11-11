@@ -1,0 +1,68 @@
+[
+  {
+    "id": "RB-001",
+    "rule_id": "RB-001",
+    "title": "Storage accounts must have secure transfer enabled",
+    "description": "Prevent unsecure connections to storage accounts.",
+    "severity": "High",
+    "resource_types": ["Microsoft.Storage/storageAccounts"],
+    "evaluation_query": "Resources | where type == 'microsoft.storage/storageaccounts' and properties.supportsHttpsTrafficOnly == false | project id, name, type, location",
+    "auto_remediate": true,
+    "remediation_playbook": "logicapp-enable-secure-transfer"
+  },
+  {
+    "id": "RB-003",
+    "rule_id": "RB-003",
+    "title": "Storage accounts must not allow public blob access",
+    "description": "Ensure no storage account allows public blob access.",
+    "severity": "High",
+    "resource_types": ["Microsoft.Storage/storageAccounts"],
+    "evaluation_query": "Resources | where type == 'microsoft.storage/storageaccounts' and properties.allowBlobPublicAccess == true | project id, name, type, location",
+    "auto_remediate": true,
+    "remediation_playbook": "logicapp-disable-public-blob-access"
+  },
+  {
+    "id": "TEST-001",
+    "rule_id": "TEST-001",
+    "title": "Test rule — always returns data",
+    "description": "Used to verify that the scan logic and Cosmos DB inserts work.",
+    "severity": "Low",
+    "resource_types": ["Microsoft.Resources/subscriptions"],
+    "evaluation_query": "Resources | project name, type | limit 3",
+    "auto_remediate": true,
+    "remediation_playbook": "logicapp-disable-public-blob-access"
+  },
+  {
+    "id": "RB-004",
+    "rule_id": "RB-004",
+    "title": "Storage accounts must enforce HTTPS (Compliant Example)",
+    "description": "This is a compliant check — it finds accounts that already have secure transfer enabled.",
+    "severity": "Medium",
+    "resource_types": ["Microsoft.Storage/storageAccounts"],
+    "evaluation_query": "Resources | where type == 'microsoft.storage/storageaccounts' and properties.supportsHttpsTrafficOnly == true | project id, name, type, location",
+    "auto_remediate": false,
+    "remediation_playbook": ""
+  },
+  {
+    "id": "RB-005",
+    "rule_id": "RB-005",
+    "title": "Storage accounts with public access enabled (Non-Compliant Example)",
+    "description": "This is a test non-compliant rule — triggers a finding if any account allows public blob access.",
+    "severity": "High",
+    "resource_types": ["Microsoft.Storage/storageAccounts"],
+    "evaluation_query": "Resources | where type == 'microsoft.storage/storageaccounts' and properties.allowBlobPublicAccess == true | project id, name, type, location",
+    "auto_remediate": true,
+    "remediation_playbook": "logicapp-disable-public-blob-access"
+  },
+  {
+    "id": "RB-007",
+    "rule_id": "RB-007",
+    "title": "Storage accounts with public access enabled (Non-Compliant Example)",
+    "description": "This is a test non-compliant rule — triggers a finding if any account allows public blob access.",
+    "severity": "low",
+    "resource_types": ["Microsoft.Storage/storageAccounts"],
+    "evaluation_query": "Resources | where type == 'microsoft.storage/storageaccounts' and properties.allowBlobPublicAccess == true | project id, name, type, location",
+    "auto_remediate": true,
+    "remediation_playbook": "logicapp-disable-public-blob-access"
+  }
+]

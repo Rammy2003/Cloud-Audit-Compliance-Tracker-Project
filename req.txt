@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+azure-identity
+azure-mgmt-resourcegraph
+pydantic
+azure-keyvault-secrets
