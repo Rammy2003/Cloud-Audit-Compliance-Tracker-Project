@@ -1,0 +1,61 @@
+# =============================================================
+# Azure DevOps CI/CD Pipeline for FastAPI Cloud Audit Project
+# Using your self-hosted agent (MyLocalAgentPool)
+# =============================================================
+
+# Trigger the pipeline automatically when pushing to main
+trigger:
+  - main
+
+# Use your self-hosted Windows agent pool
+pool:
+  name: 'Default'
+
+# Variables you can reuse in steps
+variables:
+  pythonVersion: '3.11'
+  appName: 'cloud-audit-api'                       # 👈 your Azure Web App name
+  serviceConnection: 'AzureConnection-CloudAudit'  # 👈 your service connection name in DevOps
+
+# =============================================================
+# Pipeline Steps
+# =============================================================
+steps:
+
+# Step 1 — Use correct Python version
+- task: UsePythonVersion@0
+  inputs:
+    versionSpec: '$(pythonVersion)'
+  displayName: 'Use Python $(pythonVersion)'
+
+# Step 2 — Create venv and install dependencies
+- script: |
+    echo "🔧 Creating virtual environment and installing dependencies..."
+    python -m venv .venv
+    call .venv\Scripts\activate
+    python -m pip install --upgrade pip
+    pip install -r req.txt
+  displayName: 'Install Python dependencies (venv)'
+
+# Step 3 — Optional: run unit tests (you can add pytest later)
+- script: |
+    call .venv\Scripts\activate
+    echo "🧪 No tests configured yet - skipping pytest step"
+  displayName: 'Run tests (optional)'
+
+# Step 4 — Publish test results (skips if no tests)
+- task: PublishTestResults@2
+  inputs:
+    testResultsFormat: 'JUnit'
+    testResultsFiles: '**/test-results/*.xml'
+    failTaskOnFailedTests: false
+  condition: succeededOrFailed()
+  displayName: 'Publish test results (if available)'
+
+# Step 5 — Deploy the FastAPI app to Azure Web App
+- task: AzureWebApp@1
+  displayName: '🚀 Deploy FastAPI app to Azure Web App'
+  inputs:
+    azureSubscription: '$(serviceConnection)'
+    appName: '$(appName)'
+    package: '.'
