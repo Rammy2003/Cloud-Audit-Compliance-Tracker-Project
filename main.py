@@ -220,20 +220,6 @@ async def run_scan():
 
     return {"scan_summary": results}
 
-'''@app.post("/remediate")
-async def remediate(finding_id: str):
-    """Simple stub for future remediation integration"""
-    remediation_id = f"REM-{uuid.uuid4().hex}"
-    record = {
-        "id": remediation_id,
-        "finding_id": finding_id,
-        "initiated_by": "user",
-        "action": "remediation-playbook-triggered",
-        "status": "Pending",
-        "timestamp": datetime.datetime.utcnow().isoformat() + "Z"
-    }
-    remediations_container.upsert_item(record)
-    return {"message": "Remediation record created (stub)", "remediation_id": remediation_id}'''
 @app.get("/remediations")
 def list_remediations():
     try:
